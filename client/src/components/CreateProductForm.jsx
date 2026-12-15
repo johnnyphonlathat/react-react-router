@@ -1,6 +1,35 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import axios from "axios";
+
 function CreateProductForm() {
+  const navigate = useNavigate();
+  const [product, setProduct] = useState({
+    name: "",
+    image: "",
+    price: "",
+    description: "",
+  });
+
+  function handleChange(event) {
+    const { name, value } = event.target;
+    setProduct((currentProduct) => ({
+      ...currentProduct,
+      [name]: value,
+    }));
+  }
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    await axios.post("http://localhost:4001/products", {
+      ...product,
+      price: Number(product.price),
+    });
+    navigate("/");
+  }
+
   return (
-    <form className="product-form">
+    <form className="product-form" onSubmit={handleSubmit}>
       <h1>Create Product Form</h1>
       <div className="input-container">
         <label>
@@ -10,7 +39,8 @@ function CreateProductForm() {
             name="name"
             type="text"
             placeholder="Enter name here"
-            onChange={() => {}}
+            value={product.name}
+            onChange={handleChange}
           />
         </label>
       </div>
@@ -22,7 +52,8 @@ function CreateProductForm() {
             name="image"
             type="text"
             placeholder="Enter image url here"
-            onChange={() => {}}
+            value={product.image}
+            onChange={handleChange}
           />
         </label>
       </div>
@@ -34,7 +65,8 @@ function CreateProductForm() {
             name="price"
             type="number"
             placeholder="Enter price here"
-            onChange={() => {}}
+            value={product.price}
+            onChange={handleChange}
           />
         </label>
       </div>
@@ -46,7 +78,8 @@ function CreateProductForm() {
             name="description"
             type="text"
             placeholder="Enter description here"
-            onChange={() => {}}
+            value={product.description}
+            onChange={handleChange}
             rows={4}
             cols={30}
           />
